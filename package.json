@@ -1,0 +1,67 @@
+{
+  "name": "@dsh-external/dsh-agent-sound-alert",
+  "version": "0.0.1",
+  "description": "Agent 停止音效提醒：监听会话事件 firehose，在完成、审批询问和异常中断时播放 macOS 系统音效",
+  "private": true,
+  "type": "module",
+  "author": "moonlin1213",
+  "os": [
+    "darwin"
+  ],
+  "keywords": [
+    "deepseek-harness",
+    "dsh-plugin",
+    "notification",
+    "sound-alert",
+    "macos"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/moonlin1213/dsh-agent-sound-alert.git"
+  },
+  "homepage": "https://github.com/moonlin1213/dsh-agent-sound-alert#readme",
+  "bugs": {
+    "url": "https://github.com/moonlin1213/dsh-agent-sound-alert/issues"
+  },
+  "main": "./lib/index.js",
+  "types": "./lib/types/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./lib/types/index.d.ts",
+      "default": "./lib/index.js"
+    },
+    "./cordis.patch.yml": "./cordis.patch.yml",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "lib",
+    "src",
+    "cordis.patch.yml",
+    "README.md"
+  ],
+  "license": "MIT",
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    }
+  },
+  "peerDependencies": {
+    "@deepseek-ai/cordis": "^4.0.1",
+    "@deepseek-ai/dsh-session": "^0.1.0-rc.6",
+    "@deepseek-ai/dsh-settings": "^0.1.0-rc.6",
+    "@deepseek-ai/dsh-tools": "^0.1.0-rc.6",
+    "@deepseek-ai/dsh-user-approval": "^0.1.0-rc.6",
+    "@deepseek-ai/schemastery": "^3.18.1"
+  },
+  "devDependencies": {
+    "@types/node": "^24.13.3",
+    "typescript": "^5.9.3"
+  },
+  "scripts": {
+    "build": "bash scripts/build.sh",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "test": "node --import ./tests/register-runtime-stubs.mjs --test tests/*.test.mjs",
+    "check": "npm run build && npm run typecheck && npm test",
+    "prepack": "npm run check"
+  }
+}

@@ -1,0 +1,9 @@
+node_modules/
+.npm-cache/
+*.tsbuildinfo
+*.tgz
+.DS_Store
+
+# Local DSH configuration backups; never publish these.
+web-package.json.bak-*
+web-cordis.patch.yml.bak-*
